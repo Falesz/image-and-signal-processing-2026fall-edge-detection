@@ -46,15 +46,14 @@ function test_horizontal_brightness_boundary(test_case)
 end
 
 function test_negative_horizontal_gradient(test_case)
-
-input_image = [
-    100 100 10;
-    100 100 10;
-    100 100 10
-    ];
-
-[gradient_x, gradient_y] = sobel_gradients(input_image);
-
-verifyEqual(test_case, gradient_x(2, 2), -360);
-verifyEqual(test_case, gradient_y(2, 2), 0);
+    input_image = [
+        100 100 10;
+        100 100 10;
+        100 100 10
+        ];
+    
+    [gradient_x, gradient_y] = sobel_gradients(input_image);
+    
+    verifyEqual(test_case, gradient_x(2, 2), -360);
+    verifyEqual(test_case, gradient_y(2, 2), 0);
 end
