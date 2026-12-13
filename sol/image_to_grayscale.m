@@ -5,7 +5,8 @@ function grayscale_image = image_to_grayscale(rgb_image)
         grayscale_image = rgb_image;
         return;
     elseif channel_count ~= 3
-        error("Input must have 1 or 3 channels.");
+        error("image_to_grayscale:unsupported_channel_count", ... 
+            "Input must have 1 or 3 channels.");
     end
     
     grayscale_image = zeros(height, width);
