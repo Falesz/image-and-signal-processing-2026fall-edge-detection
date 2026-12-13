@@ -1,0 +1,1 @@
+% Image and Signal Processing - Fall 2026 - Edge Detection
