@@ -1,6 +1,6 @@
 % Image and Signal Processing - Fall 2026 - Edge Detection
 % Input
-input_image = im2double(imread("../input/kossuth1.jpg"));
+input_image = im2double(imread("input/kossuth1.jpg"));
 figure, imshow(input_image);
 title("Input image");
 
