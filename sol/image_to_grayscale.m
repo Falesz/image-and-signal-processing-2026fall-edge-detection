@@ -1,7 +1,12 @@
-function grayscale_image = rgb_image_to_grayscale(rgb_image)
-    [height, width, ~] = size(rgb_image);
-    % The third return value would have been the number of color channels,
-    % but that is exactly what we do not care about.
+function grayscale_image = image_to_grayscale(rgb_image)
+    [height, width, channel_count] = size(rgb_image);
+
+    if channel_count == 1
+        grayscale_image = rgb_image;
+        return;
+    elseif channel_count ~= 3
+        error("Input must have 1 or 3 channels.");
+    end
     
     grayscale_image = zeros(height, width);
     
