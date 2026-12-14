@@ -26,9 +26,11 @@ Image files are to be placed in the `input` folder. The program gathers all `jpg
 
 The program supports grayscaled (1 channel) and RGB images with exactly 3 channels. Attention: any other number of channels will throw an error! For images that already have just 1 channel, this step is effectively skipped: the grayscaling solution returns grayscaled images as they are.  
 All RGB image inputs are processed pixel by pixel. The pixels are grayscaled with the following formula:
+
 $$
 Pixel brightness = 0.299 × R + 0.587 × G + 0.114 × B
 $$
+
 where R, G and B are the color intensity values from the red, green and blue channels. The coefficients are selected based on AI recommendation, to represent how intensely the human eye perceives the different color channels.
 
 ### Sobel kernels
@@ -66,13 +68,17 @@ Applying both of these matrices to every pixel in the input image gives us two g
 ### Determining gradient magnitudes
 
 Using the values in $G_x$ and $G_y$ we can imagine them as vectors with some length. Using the Pythagorean theorem we can determine an ultimate, single value for the change in brightness at the given pixel position. At this point, we don't care about the direction of the changes, only their magnitude, so the formula for calculating the gradient magnitude at pixel position $i, j$ in the input image is:
+
 $$G = \sqrt{G_{x_{i,j}}^2 + G_{y_{i,j}}^2}$$
+
 Doing so for all pixel positions in the input image gives us a gradient magnitude map.
 
 ### Thresholding for edge detection
 
 With the gradient magnitude map all that is left is to select a threshold and classify pixels with brightnesses below that to be non-edges and pixels above the threshold as edges. Selecting the threshold is an interesting conondrum. Based on some experimentation, the following formula is used:
+
 $$T = max(G) × 0.15$$
+
 The coefficient of $0.15$ is largely arbitrary, it comes from the experimentation part. Choosing that to be greater will greatly increase picking up fine features like grayy and cloud textures that are not really edges. However with the relatively low value of $0.15$ some darker images suffer from not picking up edges in darker regions at all. This is an area ripe for major improvement in the project.
 
 ### Output
