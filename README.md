@@ -80,7 +80,7 @@ The formulas for selecting these thresholds are based on the values found in the
 
 $$T_{high} = max(G) × 0.3$$
 
-$$T_{low} = T_high × 0.35$$
+$$T_{low} = T_{high} × 0.35$$
 
 The coefficients here are largely arbitrary, they have been selected based on manual experimentation.
 
