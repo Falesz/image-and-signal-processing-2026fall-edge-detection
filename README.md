@@ -36,6 +36,7 @@ where R, G and B are the color intensity values from the red, green and blue cha
 Sobel kernels are used to calculate where the changes in brightness happen in the grayscaled images.
 
 The horizontal Sobel kernel is:
+
 $$
 K_x =
 \begin{bmatrix}
@@ -46,6 +47,7 @@ K_x =
 $$
 
 The vertical Sobel kernel is:
+
 $$
 K_y =
 \begin{bmatrix}
