@@ -78,9 +78,9 @@ Doing so for all pixel positions in the input image gives us a gradient magnitud
 With the gradient magnitude map all that is left is to select a threshold and classify pixels with brightnesses below that to be non-edges and pixels above the threshold as edges. Using hysteresis thresholding we select a high and a low threshold. Pixels with brightnesses above the high threshold are strong edges. Pixels below the low threshold are background. Pixels in between are weak edges. These are kept if they have any strong edge pixels neighboring them vertically, horizontally or diagonally (so anywhere in their $3×3$ area) and discarded if not.
 The formulas for selecting these thresholds are based on the values found in the gradient map:
 
-$$T_high = max(G) × 0.3$$
+$$T_{high} = max(G) × 0.3$$
 
-$$T_low = T_high × 0.35$$
+$$T_{low} = T_high × 0.35$$
 
 The coefficients here are largely arbitrary, they have been selected based on manual experimentation.
 
