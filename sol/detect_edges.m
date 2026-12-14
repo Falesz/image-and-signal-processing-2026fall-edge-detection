@@ -4,7 +4,8 @@ function edge_image = detect_edges(input_image)
     [gradients_x, gradients_y] = sobel_gradients(grayscale_image);
     gradient_magnitudes = gradient_magnitude(gradients_x, gradients_y);
     
-    threshold = max(gradient_magnitudes, [], "all") * 0.15;
+    high_threshold = max(gradient_magnitudes, [], "all") * 0.30;
+    low_threshold = high_threshold * 0.35;
     
-    edge_image = threshold_edges(gradient_magnitudes, threshold);
+    edge_image = hysteresis_threshold(gradient_magnitudes, low_threshold, high_threshold);
 end
